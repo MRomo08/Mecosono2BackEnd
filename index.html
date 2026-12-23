@@ -15,13 +15,13 @@
 
         button.addEventListener(`click`, () => {
             fetch(`http//localhost:3000/message`)
-            .then(response => {
+            .then(response => {  
                 if(!response.ok){
                   throw new Error (`Server Error: $(response.status) $(response.statusText)`)
                 }
                 return response.json()
             })
-            .then (data =>  {
+            .then (data => {
                 heading.textContent = data.message
             })
             .catch(err => {
@@ -29,5 +29,11 @@
             }) 
         })
     </script>    
+
+    <form>
+        <input id="name" placeholder="name">
+        <textarea id="message" placeholder="message"></textarea>
+        <button>SUBMIT</button>
+    </form>
 </body>
 </html>
